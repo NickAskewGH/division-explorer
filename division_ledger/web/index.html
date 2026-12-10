@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#113b35" />
+    <title>Division Explorer · Parliamentary research</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/app.css" />
+    <script src="/register-chart.js" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="mast">
+        <a href="#members" class="brand"
+          ><img alt="" src="/favicon.svg" />Division Explorer</a
+        >
+        <nav aria-label="Workspace">
+          <a href="#members" id="nav-members">Member comparison</a
+          ><a href="#votes" id="nav-votes">Division explorer</a>
+        </nav>
+        <div class="local"><i></i>Local archive</div>
+      </div>
+    </header>
+    <main>
+      <section id="members-view">
+        <div class="page-heading">
+          <div>
+            <h1>Member comparison</h1>
+            <p>Compare MPs’ donations and registered interests over time.</p>
+          </div>
+          <div class="scope" id="register-scope"></div>
+        </div>
+        <div class="layout">
+          <aside>
+            <h2>Compare members</h2>
+            <label for="member-query">Find an MP</label>
+            <div class="search">
+              <input
+                id="member-query"
+                type="search"
+                autocomplete="off"
+                placeholder="Name or partial name"
+              />
+            </div>
+            <div id="member-results" class="results" aria-live="polite"></div>
+            <div class="selection-head">
+              <h3>Selected members</h3>
+              <span id="member-count"></span>
+            </div>
+            <div id="selected-list"></div>
+            <hr />
+            <label for="source">Donation source</label
+            ><select id="source">
+              <option value="register">MPs’ interests register</option>
+              <option value="commission">Electoral Commission</option>
+            </select>
+            <label for="date-basis">Plot donations by</label>
+            <select id="date-basis">
+              <option value="received">Receipt date</option>
+              <option value="declared">Registration or reporting date</option>
+            </select>
+            <label for="money-from">Date range for both graphs</label>
+            <div class="period">
+              <input
+                aria-label="Comparison start date"
+                id="money-from"
+                type="date"
+              /><span>to</span
+              ><input
+                aria-label="Comparison end date"
+                id="money-to"
+                type="date"
+              />
+            </div>
+            <button class="text-btn" id="reset-money">Clear date range</button>
+          </aside>
+          <div class="panels">
+            <div class="chart-nav" aria-label="Comparison graphs">
+              <a href="#donations">Donation timeline</a>
+              <a href="#registered-interests">Registered interests graph</a>
+            </div>
+            <div class="card" id="donations">
+              <div class="card-head">
+                <div>
+                  <h2>Donation timeline</h2>
+                  <p id="timeline-caption">
+                    Recorded receipts in pounds sterling
+                  </p>
+                </div>
+                <div class="switch" aria-label="Timeline scale">
+                  <button id="monthly" aria-pressed="true">Monthly</button
+                  ><button id="individual" aria-pressed="false">
+                    Individual
+                  </button>
+                </div>
+              </div>
+              <div id="money-stats" class="stats"></div>
+              <div id="timeline" class="plot" aria-live="polite"></div>
+              <div id="money-legend" class="legend"></div>
+            </div>
+            <div class="card" id="registered-interests">
+              <div class="card-head">
+                <div>
+                  <h2>Registered interests over time</h2>
+                  <p id="register-caption">
+                    Declaration entries listed for each MP in each register
+                    edition.
+                  </p>
+                </div>
+                <div class="category-filter" id="interest-category-filter">
+                  <label for="interest-category">Interest category</label>
+                  <select id="interest-category">
+                    <option value="">All categories</option>
+                  </select>
+                </div>
+              </div>
+              <div class="register-measures">
+                <div
+                  id="interest-metric"
+                  class="switch"
+                  role="group"
+                  aria-label="Registered interests graph measure"
+                >
+                  <button id="interest-count" aria-pressed="true">
+                    Declaration count
+                  </button>
+                  <button id="interest-value" aria-pressed="false">
+                    Total value (£)
+                  </button>
+                  <button id="interest-rate" aria-pressed="false">
+                    Recurring pay (£/year)
+                  </button>
+                </div>
+                <div
+                  id="interest-basis"
+                  class="switch"
+                  role="group"
+                  aria-label="Group total value by"
+                  hidden
+                >
+                  <button id="interest-edition" aria-pressed="true">By register edition</button>
+                  <button id="interest-received" aria-pressed="false">By receipt month</button>
+                </div>
+              </div>
+              <div id="register-plot" class="plot"></div>
+              <div id="register-legend" class="legend"></div>
+              <p class="note" id="register-note"></p>
+              <details id="register-drill">
+                <summary id="register-drill-title">Declarations behind the graph</summary>
+                <div class="register-controls">
+                  <div>
+                    <label for="graph-edition" id="graph-period-label">Register edition</label
+                    ><select id="graph-edition"></select>
+                  </div>
+                  <div>
+                    <label for="graph-member">Member</label
+                    ><select id="graph-member"></select>
+                  </div>
+                </div>
+                <div id="graph-observation" aria-live="polite"></div>
+                <div id="graph-entries"></div>
+                <div id="graph-pager" class="pager"></div>
+              </details>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Donation records</h2>
+                  <p id="records-caption"></p>
+                </div>
+                <span class="counter" id="record-count"></span>
+              </div>
+              <div class="table-wrap">
+                <table id="money-table">
+                  <thead>
+                    <tr>
+                      <th id="date-column">Received</th>
+                      <th>Member</th>
+                      <th>Donor</th>
+                      <th class="numeric">Value</th>
+                      <th>Source</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div id="money-pager" class="pager"></div>
+            </div>
+            <details class="card browse" id="declarations">
+              <summary>All registered interests</summary>
+              <label for="interest-query"
+                >Search declarations for the selected MPs</label
+              ><input
+                id="interest-query"
+                type="search"
+                placeholder="Category, company or declaration text"
+              />
+              <div id="interest-rows"></div>
+              <div id="interest-pager" class="pager"></div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section id="votes-view" hidden>
+        <div class="page-heading">
+          <div>
+            <h1>Division explorer</h1>
+            <p>
+              Explore Commons divisions, party voting patterns and related
+              industries.
+            </p>
+          </div>
+          <div class="scope" id="vote-scope"></div>
+        </div>
+        <div class="layout">
+          <aside>
+            <h2>Find a division</h2>
+            <label for="vote-query">Vote, date or SIC code</label>
+            <div class="search">
+              <input
+                id="vote-query"
+                type="search"
+                autocomplete="off"
+                placeholder="e.g. tobacco, 2024-11-26"
+              />
+            </div>
+            <label for="vote-from">Division date</label>
+            <div class="period">
+              <input id="vote-from" aria-label="Votes from" type="date" /><span
+                >to</span
+              ><input id="vote-to" aria-label="Votes to" type="date" />
+            </div>
+            <button class="text-btn" id="clear-votes">Clear filters</button>
+            <hr />
+            <div
+              id="vote-results"
+              class="vote-list"
+              aria-label="Matching divisions"
+              aria-live="polite"
+            ></div>
+            <div class="pager" id="vote-pager"></div>
+          </aside>
+          <div class="panels">
+            <div class="card" id="vote-card">
+              <div class="card-head">
+                <div>
+                  <p class="vote-date" id="division-date"></p>
+                  <h2 id="division-title">Choose a division</h2>
+                </div>
+              </div>
+              <div id="division-link"></div>
+              <div id="vote-stats" class="stats"></div>
+              <div id="vote-chart" class="vote-chart"></div>
+              <div id="party-legend" class="legend"></div>
+              <p id="vote-note" class="note"></p>
+              <details>
+                <summary>Party totals</summary>
+                <div class="table-wrap">
+                  <table
+                    id="party-totals"
+                    aria-label="Recorded positions by party"
+                  ></table>
+                </div>
+              </details>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Related industries</h2>
+                  <p id="sic-caption">Companies House SIC codes</p>
+                </div>
+                <span class="counter" id="sic-count"></span>
+              </div>
+              <div id="sic-list"></div>
+              <details id="motion-details">
+                <summary>Motion and evidence</summary>
+                <p id="motion-body"></p>
+                <div id="motion-sources"></div>
+              </details>
+            </div>
+            <details class="card browse" id="connections">
+              <summary>Donor connections to this vote</summary>
+              <label for="connection-source">Donation source</label
+              ><select id="connection-source">
+                <option value="register">MPs’ interests register</option>
+                <option value="commission">Electoral Commission</option>
+              </select>
+              <p id="connection-note" class="note"></p>
+              <div id="connection-rows"></div>
+              <div id="connection-pager" class="pager"></div>
+            </details>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2>Division list</h2>
+                  <p>Names and affiliations as recorded for this division</p>
+                </div>
+                <div class="search small">
+                  <input
+                    type="search"
+                    id="ballot-query"
+                    aria-label="Filter division list"
+                    placeholder="Find a member"
+                  />
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table id="ballot-table">
+                  <thead>
+                    <tr>
+                      <th>Member</th>
+                      <th>Party</th>
+                      <th>Recorded vote</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <div class="pager" id="ballot-pager"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div role="alert" id="error" hidden></div>
+      <footer>
+        <strong>Division Explorer</strong
+        ><span
+          >Contains Parliamentary information licensed under the Open Parliament
+          Licence v3.0. Sources include UK Parliament, the Electoral Commission,
+          Companies House, mySociety, Public Whip and the historical division
+          archives.</span
+        >
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,65 @@
+# subject expression	Companies House SIC code prefixes
+tobacco|cigarettes?|smokefree|smoke[- ]free|vapes?|vaping	12000 46350 47260
+railways?|railroads?|rail network|rail services?|rail transport|high speed (?:rail|two|2)|hs2	49100 49200 30200 42120 52212 77352
+coal(?:fields?|mines?|mining)?|collier(?:y|ies)|miners' pensions?	05101 05102 05200 09900
+oil and gas|north sea oil|petroleum|offshore drilling	06100 06200 09100 19201 19209 49500
+electricity|power stations?|national grid	35110 35120 35130 35140
+renewables?|renewable energy|wind (?:farms?|turbines?)|solar (?:panels?|power)	35110 27110 43210
+nuclear (?:power|energy|generation|decommissioning)	35110 24460 38220
+water compan(?:y|ies)|water industry|water supply|sewage|sewerage|waste ?water	36000 37000
+waters? \(special measures\)	36000 37000
+agricultur(?:al|e)|farm(?:ing|ers?|land|s)?	011 012 013 014 015 016
+fisher(?:y|ies|men)|fishing industry|commercial fishing|fishing vessels?	031 032 10200
+housing|housebuilding|home ?builders?|affordable homes	41100 41202 68100 68201 68209
+renters?|tenancies|landlords?|leasehold	68100 68201 68209 68320
+mortgages?|building societies	64192 64922
+banks?|banking	641 649 661
+insurers?|insurance premiums?|insurance compan(?:y|ies)	651 652 662
+pensions?	65300 66290
+gambling|betting|bookmakers?|casinos?|lotter(?:y|ies)	92000
+alcohol(?:ic)?|licensing of public houses|liquor trade	11010 11020 11030 11040 11050 46342 47250 56302
+brewer(?:y|ies)|beer duty	11050 46342 56302
+national health service|\bnhs\b|hospitals?|healthcare	86101 86102 86210 86220 86900
+dent(?:al|ist|istry)	86230
+pharmaceutic(?:al|als)|medicines?|pharmac(?:y|ies)	21100 21200 46460 47730
+adult social care|care homes?|residential care	87100 87200 87300 87900 88100
+schools?|education	85
+universit(?:y|ies)|higher education|tuition fees	85421 85422
+childcare|child care|nurser(?:y|ies) schools?	85100 88910
+aviation|airlines?|airports?|air transport	511 512 52230
+shipping|merchant seamen|merchant navy|harbours?|seaports?	501 502 503 504 52220
+road haulage|road freight|heavy goods vehicles?	49410
+buses|bus services?|public service vehicles	4931 4939
+motor vehicles?|automotive|car manufactur(?:e|ing|ers?)	291 292 293 451
+broadcasting|television|\bbbc\b	60100 60200 591
+telecommunications?|broadband|mobile networks?	61
+online safety|internet platforms?|social media|search engines?	63120 63110 62090
+steel(?:works)?|iron and steel	24100 243 24520
+cotton|woollen|woolen|textile mills?|textiles?	13100 13200 13300 139
+sugar duty|sugar beet|sugar tax	10810 11070
+corn laws?|grain duties|wheat prices?	01110 10611 46210
+animal welfare|livestock|cattle|sheep|poultry	014 01621 01629
+forestry|timber|woodland	02100 02200 02400 16100
+rented accommodation|letting agents?	68209 68310 68320
+postal services?|post office|royal mail	53100 53201
+newspapers?|press regulation	58130 63910
+cinemas?|film industry	591
+football governance|professional football	93120 93110
+tourism|travel agents?	79 55100
+hotels?|hospitality industry	55100 552 561 563
+retail industry|retail trade|shop trading|sunday trading	47
+financial services|financial markets?|financial instruments?	64 65 66
+construction industry|building safety|building regulations	41 42 43
+immigration detention|prisons?|prisoners	84230
+police forces?|policing|fire and rescue	84240 84250
+recycling|waste management|landfill	381 382 383
+armed forces|defence procurement|military equipment	84220 25400 30400
+trade unions?|industrial relations	94200
+steel duties|iron works|ironworks	24100 24510
+internet gambling|online betting	92000
+mining industry|mines and quarries	05 07 08 09900
+electric vehicles?|charging infrastructure	29100 27200 43210
+supermarkets?|grocery|groceries	47110 46390
+accountancy|auditing|auditors?	69201 69203
+legal aid|solicitors?|barristers?	69101 69102
+air pollution|carbon emissions|climate change	35110 19201 19209 71200

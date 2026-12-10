@@ -1,0 +1,11 @@
+[Unit]
+Description=Check parliamentary votes and political finance daily
+
+[Timer]
+OnCalendar=*-*-* 05:30:00 Europe/London
+Persistent=true
+AccuracySec=1min
+Unit=division-ledger-sync.service
+
+[Install]
+WantedBy=timers.target

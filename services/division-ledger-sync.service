@@ -1,0 +1,13 @@
+[Unit]
+Description=Update the Division Explorer parliamentary archive
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=@ROOT@
+ExecStart=@PYTHON@ -m division_ledger.sync --daily
+Environment=PYTHONUNBUFFERED=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false
+TimeoutStartSec=infinity
+Restart=on-failure
+RestartSec=30min
