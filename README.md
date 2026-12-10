@@ -32,7 +32,11 @@ just daily
 just check
 ```
 
-`just run` starts the backend on port 8765. It uses this checkout’s installed user service when available and otherwise runs in the terminal. `just run --port 8766` starts a foreground instance on a different port. `just serve` runs the web app in the terminal. The installed service binds to this machine’s loopback address. `just backfill --only historical` replays the historical source stage. `just daily --only sectors` assesses new or changed division text.
+`just run` starts this checkout’s installed background web service on `127.0.0.1:8765`. Use `just stop` to stop that service.
+
+`just serve` always runs the backend in the foreground. `just run` also runs in the foreground when this checkout has no installed service or when you pass arguments such as `--port 8766`. Press `Ctrl+C` in that terminal to stop a foreground backend.
+
+`just backfill --only historical` replays the historical source stage. `just daily --only sectors` assesses new or changed division text.
 
 ## Local data
 

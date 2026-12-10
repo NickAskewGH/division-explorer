@@ -1,5 +1,7 @@
 set positional-arguments
 
+web_unit := "division-ledger-web.service"
+
 [private]
 default:
     @just --list
@@ -28,18 +30,19 @@ test *args:
 pilot:
     uv run --locked python examples/commons_pilot.py
 
-# Import the full historical corpus; completed source files can be replayed offline.
+# Import the full historical corpus in the foreground. Completed source files can be replayed offline.
 backfill *args:
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false uv run --locked python -m division_ledger.sync "$@"
 
+# Run the daily data update once in the foreground.
 daily *args:
     OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 TOKENIZERS_PARALLELISM=false uv run --locked python -m division_ledger.sync --daily "$@"
 
-# Start the local backend.
+# Start this checkout's installed background web service. With arguments or no installed service, run in the foreground.
 run *args:
     #!/bin/sh
     set -eu
-    unit=division-ledger-web.service
+    unit={{quote(web_unit)}}
     if [ "$#" -eq 0 ] && [ "$PWD" -ef "$(systemctl --user show "$unit" --property=WorkingDirectory --value 2>/dev/null)" ]; then
         systemctl --user start "$unit"
         echo "Division Explorer is running at http://127.0.0.1:8765/"
@@ -47,9 +50,24 @@ run *args:
         exec just serve "$@"
     fi
 
+# Run the backend directly in this terminal (Ctrl+C to stop).
 serve *args:
     uv run --locked python -m division_ledger.server "$@"
 
+# Stop this checkout's background web service.
+stop:
+    #!/bin/sh
+    set -eu
+    unit={{quote(web_unit)}}
+    service_dir=$(systemctl --user show "$unit" --property=WorkingDirectory --value)
+    if [ "$PWD" -ef "$service_dir" ]; then
+        systemctl --user stop "$unit"
+        echo "Division Explorer background web service stopped."
+    else
+        echo "No background web service is installed for this checkout. Use Ctrl+C to stop a foreground backend."
+    fi
+
+# Install and start the background web service and daily sync timer.
 services:
     uv run --locked python services/install.py
 
